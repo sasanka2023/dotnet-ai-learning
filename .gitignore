@@ -1,0 +1,21 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Secrets
+.env
+*.secrets.json
+appsettings.*.local.json
+
+# Obsidian local state
+notes/.obsidian/workspace*.json
+notes/.obsidian/cache
+
+# Claude local settings
+.claude/settings.local.json
+
+# OS
+.DS_Store
+Thumbs.db
