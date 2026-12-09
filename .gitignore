@@ -13,8 +13,9 @@ appsettings.*.local.json
 notes/.obsidian/workspace*.json
 notes/.obsidian/cache
 
-# Claude local settings
-.claude/settings.local.json
+# Claude local settings (any folder, including practicals)
+**/.claude/settings.local.json
+**/CLAUDE.local.md
 
 # OS
 .DS_Store

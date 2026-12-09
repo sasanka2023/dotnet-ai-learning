@@ -1,6 +1,8 @@
 # Index
 
 ## 01-foundations
+- [[Writing About Claude - Study Supporter and Corrections]]
+- [[Claude Code Architecture - Practical Learning Path]]
 
 ## 02-ai-fundamentals
 <!-- vectors, cosine, embeddings API, nearest neighbor, chunking -->
