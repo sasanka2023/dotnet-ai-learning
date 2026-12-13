@@ -4,5 +4,16 @@
               "Bash(git status)", "Bash(git diff *)"],
     "ask":   ["Bash(dotnet add package *)", "Bash(git commit *)"],
     "deny":  ["Read(./.env)", "Read(./**/secrets.json)", "Bash(git push *)"]
-  }
+  },
+  "hooks": {
+  "PreToolUse": [
+    {
+      "matcher": "Edit|Write",
+      "hooks": [
+        { "type": "command",
+          "command": "powershell -NoProfile -File .claude/hooks/block-secrets.ps1" }
+      ]
+    }
+  ]
+}
 }
