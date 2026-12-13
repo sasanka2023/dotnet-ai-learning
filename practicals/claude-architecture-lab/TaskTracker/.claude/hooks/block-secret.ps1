@@ -6,7 +6,7 @@ if ($path -match '\.env$|secrets\.json$') {
     [Console]::Error.WriteLine("Blocked: secrets files are off-limits.")
     exit 2
 }
-if ($text -match 'sk-[A-Za-z0-9]{20,}|Password=') {
+if ($text -match 'sk-[A-Za-z0-9_-]{20,}|Password\s*=|"[^"]*password[^"]*"\s*:\s*"[^"]+"') {
     [Console]::Error.WriteLine("Blocked: content looks like a secret. Use user-secrets.")
     exit 2
 }
