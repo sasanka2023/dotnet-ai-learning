@@ -253,6 +253,8 @@ Start a fresh session and run `/context all`. Only `security.md` should be liste
 ### Connects to next
 Rules are still **advice**. Next, you add things the harness **enforces**.
 
+### Collectibles
+![[WhatsApp Image 2026-12-12 at 21.10.11.jpeg]]
 ---
 
 ## Phase 4: Settings and permissions (the first real guardrails)
