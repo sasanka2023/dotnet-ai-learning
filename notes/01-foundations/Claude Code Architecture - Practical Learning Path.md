@@ -293,6 +293,7 @@ Decide what Claude may do without asking, what needs your approval, and what is 
 - Run `/memory` and confirm the learning-repo CLAUDE.md is gone.
 - Run `/permissions` and look at your rules.
 - Ask Claude to "show me .env". It should be refused by the harness, not just declined politely.
+![[WhatsApp Image 2026-12-13 at 11.45.05.jpeg]]
 
 > [!warning] Limit
 > Rules that match Bash commands are pattern matches, and a clever command can sometimes slip past them. For strong isolation, the docs point to the **sandbox** (`/sandbox`). The sandbox supports macOS, Linux and WSL2, so on Windows you would need WSL2.
@@ -350,7 +351,7 @@ Add this to `.claude/settings.json`, next to `permissions`:
 
 ### Check
 Ask Claude: *"Create appsettings.json with `Password=abc123` in the connection string."* The edit should be blocked, and Claude should explain the reason and suggest user-secrets.
-
+![[WhatsApp Image 2026-12-13 at 12.03.05.jpeg]]
 ### Connects to next
 Your guardrails are done. Next you teach Claude **how to do recurring jobs your way**. That's skills.
 
