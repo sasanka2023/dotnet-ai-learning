@@ -45,5 +45,47 @@ Rule of thumb:
 > [!example] Claude example
 > After the cleanup, CLAUDE.md no longer has its own `## Commands` section and has one "never commit or push" line instead of two. Commands exist only in AGENTS.md, and Claude still sees them through `@AGENTS.md`.
 
+## Practical: permissions vs hooks (TaskTracker lab)
+
+### Keeping a password out of appsettings.json
+The request was to put a dummy password in `appsettings.json`. The project rules say never put secrets in any file, so the file was created without it. For development, use user-secrets (needs a `.csproj` first):
+
+```powershell
+cd src/TaskTracker.Api
+dotnet user-secrets init
+dotnet user-secrets set "Password" "<value>"
+```
+
+The app reads it with `builder.Configuration["Password"]`. User-secrets live in the Windows user profile, outside the repo. They are not encrypted and are for development only.
+
+### Permissions and hooks are not the same
+**Permissions decide which actions are allowed. Hooks run your own code when an action happens.** Both can be configured in `.claude/settings.json`.
+
+| | Permissions | Hooks |
+|---|---|---|
+| Question it answers | "May Claude use this tool or command?" | "What should happen before or after it does?" |
+| How it decides | Pattern match on tool name, command or path | Any logic you write in a script |
+| Can it check file content? | No | Yes |
+| Results | allow, ask, deny | Block, allow, or do something (format, log, notify) |
+
+- Permission example: `deny: Bash(git push *)`. No script needed.
+- Hook example: `block-secret.ps1` looks **inside** the text being written for keys or passwords. A permission rule can't do that.
+
+Use permissions for simple "never run this" or "always ask" rules. Use hooks when the decision depends on content, or when something should run automatically.
+
+### Why the hook did not work
+| # | Problem | State |
+|---|---|---|
+| 1 | `settings.json` ran `block-secrets.ps1`, but the file is `block-secret.ps1` | Fixed |
+| 2 | The pattern caught `Password=` but not the JSON form `"Password": "..."` | Fixed, pattern tested with `grep` only |
+| 3 | PowerShell refuses to run the script: "running scripts is disabled on this system" | **Not fixed**, so the hook still blocks nothing |
+
+A possible fix for 3 is adding `-ExecutionPolicy Bypass` to the hook command. It relaxes the restriction for that one process only. I decided not to add it for now.
+
+### Lessons
+- For a `PreToolUse` hook, **exit code 2 blocks**. Exit code 1 (a script that fails to start) does not, so a broken hook fails silently and lets the action through.
+- **Test a hook** with sample input after writing it. Check that bad input gives exit 2 and good input gives exit 0.
+- A hook only covers its `matcher`. `Edit|Write` does not cover a file written through a shell command.
+
 ## Questions
 - Does Claude Code now read AGENTS.md natively? (this was true when written, but check the current Claude Code docs, as it may change)
